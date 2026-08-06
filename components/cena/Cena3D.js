@@ -41,7 +41,7 @@ function CuboTeste() {
   );
 }
 
-export default function Cena3D() {
+export default function Cena3D({ interativa = true }) {
   return (
     <Canvas camera={{ position: [0, 0, 5], fov: 50 }}>
       <Iluminacao />
@@ -52,8 +52,15 @@ export default function Cena3D() {
           do alvo, scroll = zoom. É a base do controle "arrastar/zoom" do
           site de referência. min/maxDistance evitam que o zoom vá longe
           demais ou atravesse o objeto. Pan desligado por enquanto — decidimos
-          se ativa quando a cena tiver mais de um objeto pra navegar. */}
-      <OrbitControls enablePan={false} minDistance={2} maxDistance={10} />
+          se ativa quando a cena tiver mais de um objeto pra navegar.
+          `enabled={interativa}` mantém a câmera fixa enquanto o portal de
+          entrada ainda está na tela, pra não competir com o clique no botão. */}
+      <OrbitControls
+        enabled={interativa}
+        enablePan={false}
+        minDistance={2}
+        maxDistance={10}
+      />
 
       <PosProcessamento />
     </Canvas>
