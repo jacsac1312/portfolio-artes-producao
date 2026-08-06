@@ -22,12 +22,15 @@ export default function Cena3D({
   // teclado enquanto trabalha. TecladoInterativo fica em
   // [0, alturaMesa, profundidadeMesa/4] dentro de CenaMesa; como essa altura
   // só é conhecida depois que o modelo da mesa carrega (lá dentro do
-  // Suspense), a câmera aqui usa uma estimativa fixa em vez desse valor
-  // exato — pode precisar de um ajuste fino depois de ver no navegador.
-  const ALVO = [0, 0.78, 0.15];
+  // Suspense), a câmera aqui usa os valores reais medidos direto do
+  // desk.glb (altura 0.384, profundidade 0.556 — ver lib/useModeloRecolorido.js)
+  // em vez de adivinhar. Foi exatamente essa estimativa errada (um valor
+  // quase o dobro da altura real) que fazia a câmera mirar bem acima da
+  // mesa, olhando pro vazio.
+  const ALVO = [0, 0.384, 0.556 / 4];
 
   return (
-    <Canvas camera={{ position: [0, ALVO[1] + 1.3, ALVO[2] + 0.35], fov: 50 }}>
+    <Canvas camera={{ position: [0, ALVO[1] + 0.55, ALVO[2] + 0.18], fov: 50 }}>
       <Iluminacao />
       <EfeitoSparkles />
 
@@ -57,8 +60,8 @@ export default function Cena3D({
         enabled={interativa}
         enablePan={false}
         target={ALVO}
-        minDistance={0.9}
-        maxDistance={2.6}
+        minDistance={0.35}
+        maxDistance={1.3}
         minPolarAngle={0.15}
         maxPolarAngle={Math.PI / 2.6}
       />
