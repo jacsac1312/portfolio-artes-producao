@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# imagens de referência (mood board pessoal, não faz parte do site)
+/referencias/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
