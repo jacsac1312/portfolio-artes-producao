@@ -1,7 +1,7 @@
 // Conteúdo da seção "Sobre" — texto real do site atual, com um tempero
 // geek na descrição das ferramentas (Adobe CS descrito como "stack").
 export const sobre = {
-  retrato: "/imagens/sobre/retrato.jpg",
+  retrato: "/imagens/sobre/retrato.svg",
   bioParagrafos: [
     "Designer gráfico e de produto, diagramador e ilustrador, sediado em São Paulo.",
     "Stack principal: Adobe Creative Suite — Photoshop, Illustrator e InDesign são o terminal de comando do dia a dia.",
