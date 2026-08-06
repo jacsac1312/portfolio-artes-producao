@@ -6,6 +6,9 @@
 import { useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
+import Iluminacao from "./Iluminacao";
+import EfeitoSparkles from "./EfeitoSparkles";
+import PosProcessamento from "./PosProcessamento";
 
 // Objeto de teste: um cubo que gira sozinho, só pra confirmar que a cena
 // está viva (luz chegando nele, câmera enxergando, loop de animação rodando)
@@ -24,9 +27,16 @@ function CuboTeste() {
 
   return (
     <mesh ref={meshRef}>
-      {/* geometria = a forma; material = como a superfície reage à luz */}
+      {/* geometria = a forma; material = como a superfície reage à luz.
+          emissive dá um brilho próprio à superfície, independente das luzes
+          da cena — é o que o Bloom (em PosProcessamento) usa pra criar o
+          efeito neon, senão a cor pastel sozinha não é "clara" o suficiente. */}
       <boxGeometry args={[1.5, 1.5, 1.5]} />
-      <meshStandardMaterial color="#9b6bff" />
+      <meshStandardMaterial
+        color="#c9b6e4"
+        emissive="#ff6ec7"
+        emissiveIntensity={0.4}
+      />
     </mesh>
   );
 }
@@ -34,13 +44,9 @@ function CuboTeste() {
 export default function Cena3D() {
   return (
     <Canvas camera={{ position: [0, 0, 5], fov: 50 }}>
-      {/* ambientLight ilumina tudo igualmente, sem sombra — evita que o lado
-          escuro do cubo fique totalmente preto. directionalLight simula uma
-          fonte tipo "sol", vindo de uma direção, e é o que dá volume/relevo. */}
-      <ambientLight intensity={0.5} />
-      <directionalLight position={[3, 3, 3]} intensity={1} />
-
+      <Iluminacao />
       <CuboTeste />
+      <EfeitoSparkles />
 
       {/* OrbitControls liga o mouse à câmera: arrastar = rotacionar ao redor
           do alvo, scroll = zoom. É a base do controle "arrastar/zoom" do
@@ -48,6 +54,8 @@ export default function Cena3D() {
           demais ou atravesse o objeto. Pan desligado por enquanto — decidimos
           se ativa quando a cena tiver mais de um objeto pra navegar. */}
       <OrbitControls enablePan={false} minDistance={2} maxDistance={10} />
+
+      <PosProcessamento />
     </Canvas>
   );
 }

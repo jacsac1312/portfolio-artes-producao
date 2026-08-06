@@ -1,12 +1,28 @@
 /*
-  O site é sempre escuro por design (não segue o tema claro/escuro do
-  sistema), então não usamos @media (prefers-color-scheme) — só um
-  --fundo/--texto fixos. A paleta "dark kawaii" completa entra na Fase 2;
-  por enquanto só o necessário pra cena 3D ocupar a tela inteira.
+  Paleta "dark kawaii": fundo quase preto (com um leve tom arroxeado, não
+  preto puro) + acentos em rosa e roxo pastel + versões "neon" das mesmas
+  cores pra luzes/glow da cena 3D. O site é sempre escuro por design, não
+  segue o tema claro/escuro do sistema — por isso não usamos
+  @media (prefers-color-scheme).
 */
 :root {
-  --fundo: #0a0a0a;
-  --texto: #ededed;
+  --cor-fundo: #100b14;
+  --cor-fundo-alt: #17101d;
+  --cor-texto: #f7eef5;
+
+  --cor-rosa-pastel: #f3c6de;
+  --cor-roxo-pastel: #c9b6e4;
+
+  /* versões saturadas, usadas em luzes/bloom — não em texto (perderia contraste) */
+  --cor-rosa-neon: #ff6ec7;
+  --cor-roxo-neon: #9b6bff;
+
+  --cor-superficie: #1d1420;
+  --cor-borda: rgba(247, 238, 245, 0.12);
+
+  --fonte-mono: "SF Mono", "Consolas", "Menlo", monospace;
+  --fonte-titulo: "Quicksand", sans-serif; /* sobrescrita pelo next/font no layout */
+  --fonte-corpo: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 html,
@@ -16,9 +32,9 @@ body {
 
 body {
   margin: 0;
-  color: var(--texto);
-  background: var(--fundo);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+  font-family: var(--fonte-corpo);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow: hidden; /* a cena 3D ocupa a viewport inteira, não queremos scroll */
