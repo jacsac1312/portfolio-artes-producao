@@ -9,35 +9,46 @@ import { OrbitControls } from "@react-three/drei";
 import Iluminacao from "./Iluminacao";
 import EfeitoSparkles from "./EfeitoSparkles";
 import PosProcessamento from "./PosProcessamento";
-import Galeria from "./Galeria";
+import CenaMesa from "./CenaMesa";
 
-export default function Cena3D({ interativa = true, aoSelecionarProjeto }) {
+export default function Cena3D({
+  interativa = true,
+  aoSelecionarProjeto,
+  aoAbrirSobre,
+  aoAbrirContato,
+}) {
   return (
-    <Canvas camera={{ position: [0, 1.2, 9], fov: 55 }}>
+    <Canvas camera={{ position: [0, 1.7, 2.6], fov: 50 }}>
       <Iluminacao />
       <EfeitoSparkles />
 
-      {/* Suspense é necessário porque useTexture (dentro de ImagemProjeto)
-          "suspende" o componente enquanto a imagem carrega — sem essa
+      {/* Suspense é necessário porque useGLTF (dentro de useModeloRecolorido)
+          "suspende" o componente enquanto cada modelo .glb carrega — sem essa
           borda, o React não saberia o que mostrar nesse meio-tempo.
           fallback={null} está OK aqui: a TelaCarregamento (fora do Canvas)
           já cobre a tela inteira enquanto isso acontece. */}
       <Suspense fallback={null}>
-        <Galeria aoSelecionarProjeto={aoSelecionarProjeto} />
+        <CenaMesa
+          aoSelecionarProjeto={aoSelecionarProjeto}
+          aoAbrirSobre={aoAbrirSobre}
+          aoAbrirContato={aoAbrirContato}
+        />
       </Suspense>
 
       {/* OrbitControls liga o mouse à câmera: arrastar = rotacionar ao redor
-          do alvo, scroll = zoom. É a base do controle "arrastar/zoom" do
-          site de referência. min/maxDistance evitam que o zoom vá longe
-          demais (perde os painéis de vista) ou perto demais (atravessa o
-          anel). `enabled={interativa}` mantém a câmera fixa enquanto o
-          portal de entrada ainda está na tela, pra não competir com o
-          clique no botão. */}
+          do alvo, scroll = zoom. `target` mira a órbita na altura aproximada
+          do tampo da mesa em vez do chão. min/maxDistance mantêm o
+          enquadramento na mesa (nem tão perto que atravessa o monitor, nem
+          tão longe que ela vira um pontinho). maxPolarAngle evita que a
+          câmera desça abaixo do piso. `enabled={interativa}` mantém a
+          câmera fixa enquanto o portal de entrada ainda está na tela. */}
       <OrbitControls
         enabled={interativa}
         enablePan={false}
-        minDistance={3}
-        maxDistance={14}
+        target={[0, 0.6, 0]}
+        minDistance={1.4}
+        maxDistance={5}
+        maxPolarAngle={Math.PI / 2.05}
       />
 
       <PosProcessamento />

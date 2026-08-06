@@ -49,6 +49,16 @@
   border: 1px solid var(--cor-borda);
 }
 
+.retrato {
+  position: relative;
+  width: 128px;
+  height: 128px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 2px solid var(--cor-borda);
+  align-self: center;
+}
+
 .categoria {
   font-family: var(--fonte-mono);
   font-size: 0.75rem;
@@ -109,14 +119,16 @@
   border: 1px solid var(--cor-borda);
 }
 
-.arquivos {
+.arquivos,
+.listaContato {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
   margin-top: 0.25rem;
 }
 
-.arquivo {
+.arquivo,
+.linhaContato {
   font-family: var(--fonte-mono);
   font-size: 0.8rem;
   color: var(--cor-rosa-pastel);
@@ -125,6 +137,8 @@
 }
 
 .arquivo:hover,
-.arquivo:focus-visible {
+.arquivo:focus-visible,
+.linhaContato:hover,
+.linhaContato:focus-visible {
   color: var(--cor-rosa-neon);
 }
