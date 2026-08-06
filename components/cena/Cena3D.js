@@ -17,8 +17,17 @@ export default function Cena3D({
   aoAbrirSobre,
   aoAbrirContato,
 }) {
+  // O alvo da câmera mira no teclado (não no centro da mesa) — é ele que
+  // domina o quadro na referência, como quem olha de cima pro próprio
+  // teclado enquanto trabalha. TecladoInterativo fica em
+  // [0, alturaMesa, profundidadeMesa/4] dentro de CenaMesa; como essa altura
+  // só é conhecida depois que o modelo da mesa carrega (lá dentro do
+  // Suspense), a câmera aqui usa uma estimativa fixa em vez desse valor
+  // exato — pode precisar de um ajuste fino depois de ver no navegador.
+  const ALVO = [0, 0.78, 0.15];
+
   return (
-    <Canvas camera={{ position: [0, 1.7, 2.6], fov: 50 }}>
+    <Canvas camera={{ position: [0, ALVO[1] + 1.3, ALVO[2] + 0.35], fov: 50 }}>
       <Iluminacao />
       <EfeitoSparkles />
 
@@ -36,19 +45,22 @@ export default function Cena3D({
       </Suspense>
 
       {/* OrbitControls liga o mouse à câmera: arrastar = rotacionar ao redor
-          do alvo, scroll = zoom. `target` mira a órbita na altura aproximada
-          do tampo da mesa em vez do chão. min/maxDistance mantêm o
-          enquadramento na mesa (nem tão perto que atravessa o monitor, nem
-          tão longe que ela vira um pontinho). maxPolarAngle evita que a
-          câmera desça abaixo do piso. `enabled={interativa}` mantém a
+          do alvo, scroll = zoom. min/maxPolarAngle é o que trava a câmera
+          numa faixa "de cima olhando pra baixo" — polarAngle 0 seria
+          exatamente de cima (perpendicular ao teclado), Math.PI/2 seria de
+          lado (altura dos olhos). Limitar entre os dois mantém a composição
+          parecida com a referência mesmo depois de arrastar. min/maxDistance
+          controlam o zoom, também mais próximos agora que o foco é o
+          teclado, não a mesa inteira. `enabled={interativa}` mantém a
           câmera fixa enquanto o portal de entrada ainda está na tela. */}
       <OrbitControls
         enabled={interativa}
         enablePan={false}
-        target={[0, 0.6, 0]}
-        minDistance={1.4}
-        maxDistance={5}
-        maxPolarAngle={Math.PI / 2.05}
+        target={ALVO}
+        minDistance={0.9}
+        maxDistance={2.6}
+        minPolarAngle={0.15}
+        maxPolarAngle={Math.PI / 2.6}
       />
 
       <PosProcessamento />
