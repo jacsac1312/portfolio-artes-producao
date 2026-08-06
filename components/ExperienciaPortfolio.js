@@ -4,6 +4,7 @@ import { useCallback, useState } from "react";
 import Cena3D from "./cena/Cena3D";
 import TelaCarregamento from "./ui/TelaCarregamento";
 import PortalEntrada from "./ui/PortalEntrada";
+import PainelInfoProjeto from "./ui/PainelInfoProjeto";
 
 // Componente "maestro": decide o que mostrar por cima da cena 3D com base
 // em três perguntas — (1) terminou de carregar? (2) o usuário já clicou
@@ -14,13 +15,11 @@ import PortalEntrada from "./ui/PortalEntrada";
 export default function ExperienciaPortfolio() {
   const [carregado, setCarregado] = useState(false);
   const [entrou, setEntrou] = useState(false);
-  // Guarda qual projeto foi clicado num painel 3D. Por enquanto nada lê
-  // esse valor pra exibir na tela — isso é o que a Fase 6 adiciona (um
-  // painel de detalhes 2D que abre por cima da cena).
   const [projetoSelecionado, setProjetoSelecionado] = useState(null);
 
   const aoCompletarCarregamento = useCallback(() => setCarregado(true), []);
   const aoEntrar = useCallback(() => setEntrou(true), []);
+  const aoFecharDetalhes = useCallback(() => setProjetoSelecionado(null), []);
 
   return (
     <>
@@ -30,6 +29,8 @@ export default function ExperienciaPortfolio() {
         <TelaCarregamento aoCompletar={aoCompletarCarregamento} />
       )}
       {carregado && !entrou && <PortalEntrada aoEntrar={aoEntrar} />}
+
+      <PainelInfoProjeto projeto={projetoSelecionado} aoFechar={aoFecharDetalhes} />
     </>
   );
 }
