@@ -1,49 +1,31 @@
+/*
+  O site é sempre escuro por design (não segue o tema claro/escuro do
+  sistema), então não usamos @media (prefers-color-scheme) — só um
+  --fundo/--texto fixos. A paleta "dark kawaii" completa entra na Fase 2;
+  por enquanto só o necessário pra cena 3D ocupar a tela inteira.
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html {
-  height: 100%;
+  --fundo: #0a0a0a;
+  --texto: #ededed;
 }
 
 html,
 body {
-  max-width: 100vw;
-  overflow-x: hidden;
+  height: 100%;
 }
 
 body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
+  margin: 0;
+  color: var(--texto);
+  background: var(--fundo);
   font-family: Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow: hidden; /* a cena 3D ocupa a viewport inteira, não queremos scroll */
 }
 
 * {
   box-sizing: border-box;
   padding: 0;
   margin: 0;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
 }
